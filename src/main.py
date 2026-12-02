@@ -1,6 +1,7 @@
 from utils.request_engine import RequestEngine
 from utils.response_handler import ResponseHandler
 from utils.parser import Parser
+from utils.cleaner import DataCleaner
 import requests
 
 def main():
@@ -11,6 +12,7 @@ def main():
     request_engine = RequestEngine()
     response_handler = ResponseHandler()
     parser = Parser(url)
+    cleaner = DataCleaner()
 
     try:
         response = request_engine.make_request(url)
@@ -37,10 +39,13 @@ def main():
 
     parsed_data = parser.parse(validated_response.text)
 
-    for data in parsed_data:
+    cleaned_data = cleaner.clean_data(parsed_data)
 
+    for data in cleaned_data:
         print(data)
         print("\n")
+
+    
 
 
 if __name__ == "__main__":
