@@ -2,6 +2,7 @@ from utils.request_engine import RequestEngine
 from utils.response_handler import ResponseHandler
 from utils.parser import Parser
 from utils.cleaner import DataCleaner
+from utils.exporter import DataExporter
 import requests
 
 def main():
@@ -13,6 +14,7 @@ def main():
     response_handler = ResponseHandler()
     parser = Parser(url)
     cleaner = DataCleaner()
+    exporter = DataExporter()
 
     try:
         response = request_engine.make_request(url)
@@ -41,11 +43,7 @@ def main():
 
     cleaned_data = cleaner.clean_data(parsed_data)
 
-    for data in cleaned_data:
-        print(data)
-        print("\n")
-
-    
+    exporter.export_to_xlsx(cleaned_data)
 
 
 if __name__ == "__main__":
