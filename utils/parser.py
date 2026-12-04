@@ -1,20 +1,25 @@
-from bs4 import BeautifulSoup
+# Parser class
+
+from bs4 import BeautifulSoup      # Import modules
 from urllib.parse import urljoin
 
 
-class Parser:
+class Parser:         # Declare class
 
-    def __init__(self , base_url : str):
+    # Initialize constructor
+    def __init__(self , base_url : str):         
         self.base_url = base_url
 
+    # Define parse function (Extracts content and returns a list of dictionaries)
     def parse(self , html : str) -> list[dict]:
 
-        soup = BeautifulSoup(html , "html.parser") 
+        # Implement parsing
+        soup = BeautifulSoup(html , "html.parser")    
         articles = soup.select("article.result")
 
-        programs = []
+        programs = []                                  # Declare a list
 
-        for article in articles:
+        for article in articles:                       # Extract the content
 
             headings = article.select("h3 .result__headline-content")
 
@@ -36,8 +41,8 @@ class Parser:
                 study_mode = label[3].get_text(" " , strip = True)
                 deadlines = label[4].get_text(" " , strip = True)
 
-        
-            program = {
+            # Declare dictionary and specify key-value pairs
+            program = {            
 
                        "id" : article.get("id") ,
                        "Institution" : institution,
@@ -51,10 +56,10 @@ class Parser:
                       
                        }
 
-            programs.append(program)
+            programs.append(program)               # Add dictionary to list
 
 
-        return programs
+        return programs                            # Return list
 
             
         
