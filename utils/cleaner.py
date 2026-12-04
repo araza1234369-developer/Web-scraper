@@ -1,7 +1,11 @@
-import re
+# Cleaner class
 
+import re            # import module
+
+# Declare class (Cleans data; Removes extra whitespaces and characters)
 class DataCleaner:
 
+    # Define function (Takes a single value, cleans and returns it)
     def clean_text(self , value : str) -> str | None:
 
         if not isinstance(value , str):
@@ -13,9 +17,9 @@ class DataCleaner:
         if not value:
             return None
 
-        return value
+        return value 
 
-
+    # Define function (Takes a dictionary, passes key-value pairs to clean_text, and returns cleaned record)
     def clean_record(self , record : dict) -> dict:
 
         cleaned_record = {}
@@ -29,7 +33,8 @@ class DataCleaner:
                 cleaned_record[key] = value
 
         return cleaned_record
-
+    
+    # Define function (Takes a list of dictionaries, passes each to clean_record and returns a list)
     def clean_data(self , records : list[dict]) -> dict[list]:
 
         cleaned_records = []
