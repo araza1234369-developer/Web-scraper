@@ -4,6 +4,7 @@ from utils.parser import Parser
 from utils.cleaner import DataCleaner
 from utils.exporter import DataExporter
 import requests
+from loguru import logger
 
 def main():
 
@@ -20,11 +21,11 @@ def main():
         response = request_engine.make_request(url)
 
         if isinstance(response , str):
-            print(f"Error making request: {response}")
+            logger.info(f"Error making request: {response}")
             return
 
-        print(f"Request successfull...")
-        print(f"Request status : {response.status_code}")
+        logger.success(f"Request successfull...")
+        logger.success(f"Request status : {response.status_code}")
 
     finally:
         request_engine.close()
@@ -33,11 +34,11 @@ def main():
     validated_response = response_handler.response_validator(response)
 
     if not isinstance(validated_response , requests.Response):
-        print(f"Error : {validated_response}")
+        logger.info(f"Error : {validated_response}")
         return
 
-    print(f"Html structure successfully recieved.")
-    print("\n")
+    logger.success(f"Html structure successfully recieved.")
+  
 
     parsed_data = parser.parse(validated_response.text)
 

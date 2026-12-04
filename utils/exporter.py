@@ -2,6 +2,7 @@ import pandas as pd
 from pathlib import Path
 import os
 import openpyxl
+from loguru import logger
 
 class DataExporter:
 
@@ -14,8 +15,8 @@ class DataExporter:
         try:
             xlsx_file_path.parent.mkdir(parents = True , exist_ok = True)
             df.to_excel(xlsx_file_path , index = False)
-            print(f"File created successfully and data exported.")
+            logger.success(f"File created successfully and data exported.")
             os.startfile(xlsx_file_path)
 
         except(PermissionError , FileNotFoundError , OSError) as error:
-            print(f"Export error : {error}")
+            logger.info(f"Export error : {error}")
