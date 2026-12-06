@@ -3,6 +3,7 @@ from utils.response_handler import ResponseHandler
 from utils.parser import Parser
 from utils.cleaner import DataCleaner
 from utils.exporter import DataExporter
+from utils.data_validator import DataValidator
 import requests
 from loguru import logger
 
@@ -15,6 +16,7 @@ def main():
     response_handler = ResponseHandler()
     parser = Parser(url)
     cleaner = DataCleaner()
+    validator = DataValidator()
     exporter = DataExporter()
 
     try:
@@ -24,7 +26,7 @@ def main():
             logger.info(f"Error making request: {response}")
             return
 
-        logger.success(f"Request successfull...")
+        logger.success(f"Request Engine : Request successfull...")
         logger.success(f"Request status : {response.status_code}")
 
     finally:
@@ -37,15 +39,16 @@ def main():
         logger.info(f"Error : {validated_response}")
         return
 
-    logger.success(f"Html structure successfully recieved.")
+    logger.success(f"Response Handler : Html structure successfully recieved.")
   
 
     parsed_data = parser.parse(validated_response.text)
 
     cleaned_data = cleaner.clean_data(parsed_data)
 
-    exporter.export_to_xlsx(cleaned_data)
+    validated_data = validator.validate_data(cleaned_data)
 
+    exporter.export_to_xlsx(validated_data)
 
 if __name__ == "__main__":
 

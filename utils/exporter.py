@@ -11,9 +11,9 @@ from loguru import logger
 class DataExporter:
 
     # Define function (Takes a list of dictionaries and exports data to excel file)
-    def export_to_xlsx(self , clean_data : list[dict]):
+    def export_to_xlsx(self , valid_data : list[dict]):
 
-        df = pd.DataFrame(clean_data)                    # Create a dataframe
+        df = pd.DataFrame(valid_data)                    # Create a dataframe
 
         xlsx_file_path = Path(r"D:\exported_scraper_data\DAAD_programs.xlsx")      # Define file path
 
@@ -21,7 +21,7 @@ class DataExporter:
         try:
             xlsx_file_path.parent.mkdir(parents = True , exist_ok = True)
             df.to_excel(xlsx_file_path , index = False)
-            logger.success(f"File created successfully and data exported.")    # Show success log
+            logger.success(f"Exporter : File created successfully and data exported.")    # Show success log
             os.startfile(xlsx_file_path)
 
         except(PermissionError , FileNotFoundError , OSError) as error:        # Handle exceptions

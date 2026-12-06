@@ -46,10 +46,10 @@ class Parser:         # Declare class
 
                        "id" : article.get("id") ,
                        "Institution" : institution,
-                       "Program name" : program_name,
-                       "Detail URL" : detail_url,
+                       "Program_name" : program_name,
+                       "Detail_URL" : detail_url,
                        "Degree" : degree,
-                       "Period of study" : period_of_study,
+                       "Period_of_study" : period_of_study,
                        "Location" : location,
                        "study_mode" : study_mode,
                        "deadlines" : deadlines
